@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صلاح مدحت عبدالحميد – الدعم الفني وتطوير Flutter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF2F0; --card:#FFFFFF; --ink:#0A2530; --mute:#4B6470; --line:#CBD8D4;
+  --pri:#0E7C86; --pri-ink:#FFFFFF; --warn:#D64545; --tint:#DCEBE8;
+  color-scheme: light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1A20; --card:#102730; --ink:#E6F1EF; --mute:#9DB6B3; --line:#21404A;
+    --pri:#3FC1C9; --pri-ink:#04161A; --warn:#FF7A7A; --tint:#143540; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1A20; --card:#102730; --ink:#E6F1EF; --mute:#9DB6B3; --line:#21404A;
+  --pri:#3FC1C9; --pri-ink:#04161A; --warn:#FF7A7A; --tint:#143540; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;font-size:17px}
+html[lang="en"] .ar, html[lang="ar"] .en{display:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+a{color:var(--pri);font-weight:600}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:6px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.bar nav{display:flex;gap:22px;font-size:15px}
+.bar nav a{color:var(--mute);text-decoration:none;font-weight:600}
+.bar nav a:hover{color:var(--ink)}
+.lang{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 16px;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 70px}
+h1{font-size:clamp(40px,7.4vw,74px);line-height:1.12;font-weight:900;letter-spacing:0}
+.role{font-size:clamp(18px,2.4vw,23px);font-weight:700;color:var(--pri);margin:14px 0 12px}
+.lead{color:var(--mute);max-width:44ch;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:10px 26px;border-radius:12px;border:2px solid var(--pri);color:var(--pri)}
+.btn.main{background:var(--pri);color:var(--pri-ink)}
+
+.me{display:block;width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--pri);background:#fff;margin-bottom:18px}
+.list p{display:flex;flex-direction:column;margin-bottom:10px;line-height:1.6}
+.list p span.m{color:var(--mute);font-size:15px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .ink{stroke:var(--ink)} .fig .pri{stroke:var(--pri)} .fig .w{stroke:var(--warn)}
+.fig rect.n{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.fig rect.r{fill:var(--pri);stroke:none}
+.fig .ln{fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linecap:round}
+.fig .th{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:4 5}
+.fig .bl{fill:none;stroke:var(--warn);stroke-width:2.2;stroke-dasharray:5 5;stroke-linecap:round}
+.fig .dv{stroke-width:2;stroke-linecap:round}
+.key{list-style:none;padding:0;margin:10px 4px 0;display:grid;gap:4px;font-size:15px;color:var(--mute)}
+.key li{display:flex;gap:10px;align-items:center}
+.key i{width:22px;height:0;border-top:3px solid var(--pri);flex:none}
+.key i.t{border-top:2px dashed var(--mute)} .key i.b{border-top:3px dashed var(--warn)}
+@media (prefers-reduced-motion:no-preference){
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s .25s ease-out forwards}
+  .fade{opacity:0;animation:fd .6s 1.3s ease-out forwards}
+  @keyframes dr{to{stroke-dashoffset:0}} @keyframes fd{to{opacity:1}}
+}
+
+.sec{display:grid;grid-template-columns:190px 1fr;gap:12px 36px;padding:40px 0;border-top:1px solid var(--line)}
+.sec>h2{font-size:22px;font-weight:800;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;font-size:15px;font-weight:600}
+.grp{margin-bottom:16px}
+.grp b{display:block;font-weight:700;margin-bottom:4px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.feat h3{font-size:27px;font-weight:800;line-height:1.35}
+.feat p{color:var(--mute);margin:8px 0 14px;max-width:56ch}
+.feat .tag{display:inline-block;background:var(--tint);color:var(--pri);font-weight:700;font-size:14px;border-radius:8px;padding:0 10px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.two div{border-top:2px solid var(--pri);padding-top:12px}
+.two h3{font-size:20px;font-weight:700}
+.two p{color:var(--mute);margin:2px 0 8px}
+.job h3{font-size:21px;font-weight:800;line-height:1.5}
+.job small{display:block;color:var(--mute);margin-bottom:10px;font-size:15px}
+ul.pts{padding-inline-start:20px;display:grid;gap:6px;color:var(--mute)}
+ul.pts li::marker{color:var(--pri)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.cols p{color:var(--mute);font-size:16px;margin-bottom:6px}
+.cols p b{color:var(--ink);font-weight:700}
+.mail{font-size:clamp(20px,3.6vw,32px);font-weight:800;word-break:break-all}
+.contact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:12px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:780px){
+  .bar nav{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding-bottom:48px}
+  .sec{grid-template-columns:1fr;padding:30px 0}
+  .two,.cols{grid-template-columns:1fr}
+  .feat{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <b><span class="ar">صلاح مدحت</span><span class="en">Salah Medhat</span></b>
+    <nav>
+      <a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+      <a href="#experience"><span class="ar">الخبرة</span><span class="en">Experience</span></a>
+      <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
+  </div>
+
+  <div class="hero">
+    <div>
+      <img class="me" alt="صلاح مدحت عبدالحميد" width="118" height="118" src="data:image/jpeg;base64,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">
+      <h1><span class="ar">صلاح مدحت عبدالحميد</span><span class="en">Salah Medhat Abdelhamid</span></h1>
+      <div class="role"><span class="ar">دعم فني وتقنية معلومات، وتطوير تطبيقات Flutter</span><span class="en">IT support and Flutter app development</span></div>
+      <p class="lead"><span class="ar">خريج علوم الحاسب. أدير أجهزة وشبكة مكتب كامل، وأبني تطبيقات الجوال والويب.</span><span class="en">Computer Science graduate. I run a whole office’s devices and network, and build mobile and web apps.</span></p>
+      <div class="cta">
+        <a class="btn main" href="mailto:salah223310@gmail.com"><span class="ar">تواصل معي</span><span class="en">Get in touch</span></a>
+        <a class="btn" href="https://github.com/SalahLuha">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/salah-medhat-2bb9b3171">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 440 320" role="img" aria-label="Office network: one router, four computers, one shared printer, one blocked device">
+        <g class="ln">
+          <path class="draw" pathLength="1" d="M220 72 C220 112 60 112 60 150"/>
+          <path class="draw" pathLength="1" d="M220 72 C220 112 160 112 160 150"/>
+          <path class="draw" pathLength="1" d="M220 72 C220 112 260 112 260 150"/>
+          <path class="draw" pathLength="1" d="M220 72 C220 112 360 112 360 150"/>
+        </g>
+        <g class="th fade">
+          <path d="M60 200 C60 232 220 226 220 256"/>
+          <path d="M160 200 C160 232 220 226 220 256"/>
+          <path d="M260 200 C260 232 220 226 220 256"/>
+          <path d="M360 200 C360 232 220 226 220 256"/>
+        </g>
+        <g class="fade">
+          <path class="bl" d="M252 52 L372 46"/>
+          <path class="w dv" d="M308 42 l12 12 M320 42 l-12 12"/>
+          <rect class="n w" x="372" y="26" width="46" height="34" rx="7" style="stroke:var(--warn)"/>
+          <path class="w dv" d="M387 37 l16 12 M403 37 l-16 12"/>
+        </g>
+        <path class="pri dv" d="M206 46 L198 30 M234 46 L242 30" style="stroke:var(--pri)"/>
+        <rect class="r" x="186" y="46" width="68" height="26" rx="8"/>
+        <circle cx="204" cy="59" r="3" fill="#fff"/><circle cx="217" cy="59" r="3" fill="#fff"/>
+        <g class="ink dv" style="stroke:var(--ink)">
+          <rect class="n" x="30" y="150" width="60" height="42" rx="6"/><path d="M60 192 v8 M46 200 h28"/>
+          <rect class="n" x="130" y="150" width="60" height="42" rx="6"/><path d="M160 192 v8 M146 200 h28"/>
+          <rect class="n" x="230" y="150" width="60" height="42" rx="6"/><path d="M260 192 v8 M246 200 h28"/>
+          <rect class="n" x="330" y="150" width="60" height="42" rx="6"/><path d="M360 192 v8 M346 200 h28"/>
+        </g>
+        <rect class="n" x="184" y="274" width="72" height="34" rx="7"/>
+        <rect class="n" x="198" y="256" width="44" height="22" rx="3"/>
+        <circle cx="244" cy="291" r="3" style="fill:var(--pri)"/>
+      </svg>
+      <ul class="key">
+        <li><i></i><span class="ar">راوتر يسمح بالأجهزة المعروفة فقط</span><span class="en">Router that admits known devices only</span></li>
+        <li><i class="t"></i><span class="ar">طابعة واحدة ومجلد مشترك لأربعة أجهزة</span><span class="en">One printer and shared folder for four computers</span></li>
+        <li><i class="b"></i><span class="ar">جهاز غير مسموح: ممنوع من الاتصال</span><span class="en">Unapproved device: blocked</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="sec" id="projects">
+    <h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2>
+    <div>
+      <div class="feat">
+        <span class="tag"><span class="ar">المشروع الرئيسي</span><span class="en">Featured</span></span>
+        <h3>Tuko – Learning Japanese</h3>
+        <p><span class="ar">تطبيق للجوال والويب يعلّم الأطفال اليابانية: أفراد العائلة والأرقام والألوان، مع الترجمة للإنجليزية.</span><span class="en">A mobile and web app that teaches children Japanese: family members, numbers and colors, with English translation.</span></p>
+        <div class="chips" style="margin-bottom:16px"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Mobile</span><span class="chip">Web</span></div>
+        <a class="btn" href="https://github.com/SalahLuha/tuko_sample_learning_japan"><span class="ar">الكود على GitHub</span><span class="en">View code on GitHub</span></a>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Notes App</h3>
+          <p><span class="ar">تطبيق Flutter لتسجيل الملاحظات وإدارتها.</span><span class="en">A Flutter app for writing and managing notes.</span></p>
+          <a href="https://github.com/SalahLuha/notes_app">GitHub</a>
+        </div>
+        <div>
+          <h3>E-commerce App</h3>
+          <p><span class="ar">تطبيق بسيط لشراء الإلكترونيات عبر الإنترنت.</span><span class="en">A simple app for buying electronics online.</span></p>
+          <a href="https://github.com/SalahLuha/E-commerce_app">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <h2><span class="ar">الخبرة</span><span class="en">Experience</span></h2>
+    <div class="job">
+      <h3><span class="ar">مؤسس ومدير، ومسؤول الدعم التقني – مكتب أهل الثقة والتميز</span><span class="en">Founder, Manager and IT Support – Ahel Al-Thiqa wa Al-Tamayuz Office</span></h3>
+      <small><span class="ar">مايو 2024 – الآن | المملكة العربية السعودية</span><span class="en">May 2024 – Present | Saudi Arabia</span></small>
+      <ul class="pts">
+        <li><span class="ar">ربط طابعة واحدة بأربعة أجهزة، وإنشاء مجلد مشترك لتبادل الملفات.</span><span class="en">Connected one printer to four computers and set up a shared folder for file exchange.</span></li>
+        <li><span class="ar">تأمين الواي فاي بحيث تتصل الأجهزة المسموحة فقط، وتثبيت ويندوز وتهيئته.</span><span class="en">Secured the Wi-Fi for approved devices only, and installed and set up Windows.</span></li>
+        <li><span class="ar">بناء أدوات بـ Excel والذكاء الاصطناعي، منها سجلات المعاملات وجدولة رسائل واتساب.</span><span class="en">Built tools with Excel and AI, including transaction records and a WhatsApp reminder scheduler.</span></li>
+        <li><span class="ar">إنجاز ما يصل إلى 20 معاملة يوميًا على المنصات الحكومية الإلكترونية.</span><span class="en">Complete up to 20 transactions a day on government e-service platforms.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="ar">المهارات</span><span class="en">Skills</span></h2>
+    <div>
+      <div class="grp"><b><span class="ar">الدعم الفني</span><span class="en">Technical support</span></b>
+        <div class="chips"><span class="chip">Windows</span><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">Microsoft 365</span></div></div>
+      <div class="grp"><b><span class="ar">الشبكات</span><span class="en">Networking</span></b>
+        <div class="chips"><span class="chip"><span class="ar">الراوتر والواي فاي</span><span class="en">Router and Wi-Fi</span></span><span class="chip"><span class="ar">التحكم بالأجهزة المتصلة</span><span class="en">Device access control</span></span><span class="chip"><span class="ar">مشاركة الملفات والطابعات</span><span class="en">File and printer sharing</span></span></div></div>
+      <div class="grp"><b><span class="ar">البرمجة</span><span class="en">Programming</span></b>
+        <div class="chips"><span class="chip">Dart</span><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+      <div class="grp"><b><span class="ar">الأدوات</span><span class="en">Tools</span></b>
+        <div class="chips"><span class="chip">Excel</span><span class="chip">Word</span><span class="chip">Photoshop</span><span class="chip"><span class="ar">أدوات الذكاء الاصطناعي</span><span class="en">AI tools</span></span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="ar">التعليم والشهادات</span><span class="en">Education and certificates</span></h2>
+    <div>
+      <div class="list" style="margin-bottom:22px">
+        <p><b><span class="ar">بكالوريوس علوم الحاسب – هندسة البرمجيات</span><span class="en">B.Sc. Computer Science – Software Engineering</span></b><span class="m"><span class="ar">الجامعة العربية المفتوحة، فرع مصر</span><span class="en">Arab Open University, Egypt Branch</span></span></p>
+      </div>
+      <div class="cols">
+        <div class="list">
+          <h3><span class="ar">البرمجة</span><span class="en">Programming</span></h3>
+          <p><b>Android Application Developer</b><span class="m"><span class="ar">Creative · مارس 2019</span><span class="en">Creative · Mar 2019</span></span></p><p><b>Git and GitHub</b><span class="m"><span class="ar">المدرسة (Almdrasa) · مارس 2024</span><span class="en">Almdrasa · Mar 2024</span></span></p><p><b>Complete Flutter &amp; Dart Development Course</b><span class="m"><span class="ar">Udemy · فبراير 2024</span><span class="en">Udemy · Feb 2024</span></span></p><p><b>The Complete Dart Language</b><span class="m"><span class="ar">Udemy · أكتوبر 2023</span><span class="en">Udemy · Oct 2023</span></span></p><p><b>Dart</b><span class="m"><span class="ar">منصة سطر · ديسمبر 2023</span><span class="en">Satr platform · Dec 2023</span></span></p><p><b>Java Programming Fundamentals (Arabic)</b><span class="m"><span class="ar">Udemy · نوفمبر 2021</span><span class="en">Udemy · Nov 2021</span></span></p>
+        </div>
+        <div class="list">
+          <h3><span class="ar">المكتب والتسويق الرقمي</span><span class="en">Office and digital marketing</span></h3>
+          <p><b>ICDL: Microsoft Office, Excel, Word (Arabic)</b><span class="m"><span class="ar">Udemy · نوفمبر 2021</span><span class="en">Udemy · Nov 2021</span></span></p><p><b>Digital Marketing</b><span class="m"><span class="ar">وزارة الاتصالات وتكنولوجيا المعلومات (مصر) · نوفمبر 2021</span><span class="en">Ministry of Communications and IT (MCIT), Egypt · Nov 2021</span></span></p><p><b>Digital Marketing</b><span class="m"><span class="ar">Udacity · نوفمبر 2021</span><span class="en">Udacity · Nov 2021</span></span></p><p><b>Fundamentals of Digital Marketing</b><span class="m"><span class="ar">Google · سبتمبر 2018</span><span class="en">Google · Sep 2018</span></span></p><p><b>Digital Marketing Skills</b><span class="m"><span class="ar">Google · سبتمبر 2018</span><span class="en">Google · Sep 2018</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2><span class="ar">التواصل</span><span class="en">Contact</span></h2>
+    <div>
+      <a class="mail" href="mailto:salah223310@gmail.com">salah223310@gmail.com</a>
+      <div class="contact">
+        <a href="tel:+966579151195" dir="ltr">0579151195</a>
+        <a href="https://github.com/SalahLuha">GitHub</a>
+        <a href="https://www.linkedin.com/in/salah-medhat-2bb9b3171">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span class="ar">متاح للعمل في الدعم الفني وتقنية المعلومات في المملكة العربية السعودية.</span><span class="en">Available for IT support and IT roles in Saudi Arabia.</span></footer>
+</div>
+<script>
+(function(){
+  var h=document.documentElement, key="pf-lang";
+  function set(l){h.lang=l;h.dir=l==="ar"?"rtl":"ltr";document.title=l==="ar"?"صلاح مدحت عبدالحميد – الدعم الفني وتطوير Flutter":"Salah Medhat Abdelhamid – IT Support and Flutter Developer";try{localStorage.setItem(key,l)}catch(e){}}
+  try{var s=localStorage.getItem(key);if(s==="en"||s==="ar")set(s)}catch(e){}
+  document.getElementById("lang").addEventListener("click",function(){set(h.lang==="ar"?"en":"ar")});
+})();
+</script>
+</body>
+</html>
